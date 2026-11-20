@@ -58,3 +58,57 @@ bool Enemy::onDead() const
 	return (onHealth <= minHealth);
 }
 
+
+//ボスの攻撃
+BossAttackTypeT1 Enemy::SelectAttackT1() const
+{
+	int random = Random(MinProbability,TotalProbabilityT1);
+
+	if (random <= AimT1)
+	{
+		return BossAttackTypeT1::Aim;
+	}
+	else if (random <= AimT1 + SpreadT1)
+	{
+		return BossAttackTypeT1::Spread;
+	}
+	else if (random <= AimT1 + SpreadT1 + RapidT1)
+	{
+		return BossAttackTypeT1::Rapid;
+	}
+	else if (random <= AimT1 + SpreadT1 + RapidT1 + Tentacle)
+	{
+		return BossAttackTypeT1::Tentacle;
+	}
+	else if (random <= AimT1 + SpreadT1 + RapidT1 + Tentacle+ Flaem)
+	{
+		return BossAttackTypeT1::Flaem;
+	}
+
+	return BossAttackTypeT1::Meteorite;
+}
+
+BossAttackTypeT2 Enemy::SelectAttackT2() const
+{
+	int random = Random(MinProbability,TotalProbabilityT2);
+
+	if (random <= AimT2)
+	{
+		return BossAttackTypeT2::Aim;
+	}
+	else if (random <= AimT2 + SpreadT2)
+	{
+		return BossAttackTypeT2::Spread;
+	}
+	else if (random <= AimT2 + SpreadT2 + RapidT2)
+	{
+		return BossAttackTypeT2::Rapid;
+	}
+	else if (random <= AimT2 + SpreadT2 + RapidT2 + Flotsam)
+	{
+		return BossAttackTypeT2::Flotsam;
+	}
+
+	return BossAttackTypeT2::Razer;
+}
+

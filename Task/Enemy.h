@@ -1,6 +1,25 @@
 ﻿#pragma once
 #include <Siv3D.hpp>
 
+enum class BossAttackTypeT1
+{
+	Aim,      //狙撃弾
+	Spread,   //拡散弾
+	Rapid,    //連射弾
+	Tentacle, //触手
+	Flaem,    //炎
+	Meteorite //隕石
+};
+
+enum class BossAttackTypeT2
+{
+	Aim,      //狙撃弾
+	Spread,   //拡散弾
+	Rapid,    //連射弾
+	Flotsam,  //漂流物
+	Razer,    //レイザー
+};
+
 class Enemy
 {
 public:
@@ -12,6 +31,9 @@ public:
 	RectF GetCollision() const;
 
 	bool onDead()const;
+
+	BossAttackTypeT1 SelectAttackT1() const;
+	BossAttackTypeT2 SelectAttackT2() const;
 
 private:
 
@@ -34,5 +56,32 @@ private:
 
 	bool BossType1=true;
 	bool BossType2=false;
+
+
+	//攻撃用
+	//BossT1 攻撃確率
+	static constexpr int AimT1 = 45;
+	static constexpr int SpreadT1 = 35;
+	static constexpr int RapidT1 = 30;
+	static constexpr int Tentacle = 15;
+	static constexpr int Flaem = 20;
+	static constexpr int Meteorite = 10;
+
+	//BossT2 
+	static constexpr int AimT2 = 45;
+	static constexpr int SpreadT2 = 35;
+	static constexpr int RapidT2 = 30;
+	static constexpr int Flotsam = 5; 
+	static constexpr int Razer = 15;
+
+	// 攻撃確率の基本設定
+	static constexpr int MinProbability = 1;
+	
+	// 攻撃確率の合計
+	static constexpr int TotalProbabilityT1 =AimT1 + SpreadT1 + RapidT1 +Tentacle + Flaem+ Meteorite;
+
+	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 +Flotsam + Razer;
+
+
 };
 
