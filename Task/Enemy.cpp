@@ -3,6 +3,7 @@
 
 void Enemy::Update()
 {
+	UpdateAttack();
 }
 
 void Enemy::Draw()const
@@ -59,7 +60,9 @@ bool Enemy::onDead() const
 }
 
 
-//ボスの攻撃
+
+
+//ボスの攻撃//
 BossAttackTypeT1 Enemy::SelectAttackT1() const
 {
 	int random = Random(MinProbability,TotalProbabilityT1);
@@ -110,5 +113,76 @@ BossAttackTypeT2 Enemy::SelectAttackT2() const
 	}
 
 	return BossAttackTypeT2::Razer;
+}
+
+void Enemy::UpdateAttack()
+{
+	attackTimer += Scene::DeltaTime();
+
+	//インターバル終了後攻撃再抽選
+	if (attackTimer>=attackInterval)
+	{
+		attackTimer=origin;
+
+		if (BossType1)
+		{
+			currentAttackT1 = SelectAttackT1();
+		}
+
+		else if (BossType2)
+		{
+			currentAttackT2 = SelectAttackT2();
+		}
+		ExecuteAttack();
+	}
+}
+
+void Enemy::ExecuteAttack()
+{
+	if (BossType1)
+	{
+		ExecuteAttackT1();
+	}
+	else if (BossType2)
+	{
+		ExecuteAttackT2();
+	}
+}
+
+
+//ボスの攻撃分岐//
+void Enemy::ExecuteAttackT1()
+{
+	switch (currentAttackT1)
+	{
+	case BossAttackTypeT1::Aim:
+	    break;
+	case BossAttackTypeT1::Meteorite:
+		break;
+	case BossAttackTypeT1::Spread:
+		break;
+	case BossAttackTypeT1::Tentacle:
+		break;
+	case BossAttackTypeT1::Flaem:
+		break;
+	case BossAttackTypeT1::Rapid:
+		break;
+	}
+
+}
+void Enemy::ExecuteAttackT2()
+{
+	switch (currentAttackT2)
+	{
+	case BossAttackTypeT2::Aim:
+		break;
+	case BossAttackTypeT2::Spread:
+		break;
+	case BossAttackTypeT2::Flotsam:
+		break;
+	case BossAttackTypeT2::Rapid:
+		break;
+	case BossAttackTypeT2::Razer:
+	}
 }
 

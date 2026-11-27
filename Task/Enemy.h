@@ -27,6 +27,7 @@ public:
 	void Update();
 	void Draw()const;
 	void onDamage(int damage);
+	
 
 	RectF GetCollision() const;
 
@@ -50,7 +51,7 @@ private:
 	static constexpr double minHealth = 0;
 	static constexpr double Reset = 0;
 
-	double bossDet = 100;//
+	double bossDet = 100;
 	double sizeBoosT1 = 0.4;//ボスサイズ
 	double sizeBoosT2 = 0.4;//2体目のボスサイズ
 
@@ -58,7 +59,19 @@ private:
 	bool BossType2=false;
 
 
-	//攻撃用
+	//攻撃用//
+
+	double attackTimer = 0.0;//攻撃経過時間
+	double attackInterval = 1.5;//攻撃間隔
+
+	static constexpr double origin = 0;
+
+	//攻撃の初期値
+	BossAttackTypeT1 currentAttackT1 = BossAttackTypeT1::Aim;
+	BossAttackTypeT2 currentAttackT2 = BossAttackTypeT2::Aim;
+
+
+
 	//BossT1 攻撃確率
 	static constexpr int AimT1 = 45;
 	static constexpr int SpreadT1 = 35;
@@ -74,14 +87,18 @@ private:
 	static constexpr int Flotsam = 5; 
 	static constexpr int Razer = 15;
 
-	// 攻撃確率の基本設定
+	//攻撃確率の基本設定
 	static constexpr int MinProbability = 1;
 	
-	// 攻撃確率の合計
+	//攻撃確率の合計
 	static constexpr int TotalProbabilityT1 =AimT1 + SpreadT1 + RapidT1 +Tentacle + Flaem+ Meteorite;
-
 	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 +Flotsam + Razer;
 
+	
+	void UpdateAttack();//攻撃の更新
+	void ExecuteAttack();//実行
+	void ExecuteAttackT1();//BossT1攻撃処理
+	void ExecuteAttackT2();//BossT1攻撃処理
 
 };
 
