@@ -38,14 +38,14 @@ RectF Enemy::GetCollision() const
 	//画像に合わせた当たり判定
 	if (BossType1)
 	{
-		const Vec2 imageSize = BossT1.size() * sizeBoosT1;//画像計算Boss1
+		const Vec2 imageSize = BossT1.size() * sizeBoosT1;//画像計算BossT1
 
 		return RectF{ bossPos.x - imageSize.x / Division,bossPos.y - imageSize.y / Division,imageSize.x,imageSize.y };
 	}
 
 	if (BossType2)
 	{
-		const Vec2 imageSize = BossT2.size() * sizeBoosT2;//画像計算Boss2
+		const Vec2 imageSize = BossT2.size() * sizeBoosT2;//画像計算BossT2
 
 		return RectF{ bossPos.x - imageSize.x / Division,bossPos.y - imageSize.y / Division,imageSize.x,imageSize.y };
 	}
@@ -115,6 +115,8 @@ BossAttackTypeT2 Enemy::SelectAttackT2() const
 	return BossAttackTypeT2::Razer;
 }
 
+
+
 void Enemy::UpdateAttack()
 {
 	attackTimer += Scene::DeltaTime();
@@ -153,9 +155,11 @@ void Enemy::ExecuteAttack()
 //ボスの攻撃分岐//
 void Enemy::ExecuteAttackT1()
 {
+
 	switch (currentAttackT1)
 	{
 	case BossAttackTypeT1::Aim:
+		FireBullet();
 	    break;
 	case BossAttackTypeT1::Meteorite:
 		break;
@@ -172,6 +176,7 @@ void Enemy::ExecuteAttackT1()
 }
 void Enemy::ExecuteAttackT2()
 {
+
 	switch (currentAttackT2)
 	{
 	case BossAttackTypeT2::Aim:
@@ -183,6 +188,47 @@ void Enemy::ExecuteAttackT2()
 	case BossAttackTypeT2::Rapid:
 		break;
 	case BossAttackTypeT2::Razer:
+		break;
 	}
 }
 
+//弾の発射
+void Enemy::FireBullet(double speed)
+{
+
+	//プレイヤーの方向を計算
+	Vec2 direction = (playerPos - bossPos).normalized();
+
+	//弾を生成してリストに追加
+	enemyBullets.emplace_back(bossPos, direction, speed);
+}
+
+//弾の更新
+void Enemy::UpdateBullets()
+{
+
+	for (auto& bullet : enemyBullets)
+	{
+		bullet.Update();
+	}
+
+	//削除フラグが立っている弾を削除
+	enemyBullets.erase(std::remove_if(enemyBullets.begin(), enemyBullets.end(),[]
+	(const EnemyBullet& bullet) { return bullet.IsDead(); }), enemyBullets.end());
+}
+
+//弾の描写
+void Enemy::DrawBullets() const
+{
+
+	for (const auto& bullet : enemyBullets)
+	{
+		bullet.Draw();
+	}
+}
+
+//プレイヤーの位置を受け取る
+void Enemy::SetPlayerPos(Vec2 pos)
+{
+	playerPos = pos;
+}

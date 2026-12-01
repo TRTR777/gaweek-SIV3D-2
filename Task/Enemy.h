@@ -1,5 +1,7 @@
 ﻿#pragma once
 #include <Siv3D.hpp>
+#include "EnemyBullet.h"
+#include <vector>
 
 enum class BossAttackTypeT1
 {
@@ -35,6 +37,8 @@ public:
 
 	BossAttackTypeT1 SelectAttackT1() const;
 	BossAttackTypeT2 SelectAttackT2() const;
+
+	void SetPlayerPos(Vec2 pos);//プレイヤーの位置を受け取る
 
 private:
 
@@ -94,6 +98,15 @@ private:
 	static constexpr int TotalProbabilityT1 =AimT1 + SpreadT1 + RapidT1 +Tentacle + Flaem+ Meteorite;
 	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 +Flotsam + Razer;
 
+	//敵弾管理
+	std::vector<EnemyBullet> enemyBullets;
+
+	//プレイヤーの位置
+	Vec2 playerPos;
+
+	void FireBullet(double speed = 500);//弾発射
+	void UpdateBullets();//弾の更新
+	void DrawBullets() const;//弾の描写
 	
 	void UpdateAttack();//攻撃の更新
 	void ExecuteAttack();//実行
