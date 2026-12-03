@@ -30,6 +30,7 @@ void EnemyBullet::Draw()const
 	{
 		bossBulletT1.scaled(bossBulletSize).drawAt(bossBulletPos);
 	}
+
 }
 
 // 当たり判定を返す

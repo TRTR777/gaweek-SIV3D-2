@@ -4,6 +4,7 @@
 void Enemy::Update()
 {
 	UpdateAttack();
+	
 }
 
 void Enemy::Draw()const
@@ -18,8 +19,9 @@ void Enemy::Draw()const
 		BossT2.scaled(sizeBoosT2).drawAt(bossPos);
 	}
 
-	// 当たり判定を表示（デバッグ用）
-	GetCollision().drawFrame(1.0, Palette::Red);
+
+
+	
 }
 
 void Enemy::onDamage(int damage)
@@ -159,7 +161,6 @@ void Enemy::ExecuteAttackT1()
 	switch (currentAttackT1)
 	{
 	case BossAttackTypeT1::Aim:
-		FireBullet();
 	    break;
 	case BossAttackTypeT1::Meteorite:
 		break;

@@ -1,26 +1,10 @@
 ﻿#pragma once
 #include <Siv3D.hpp>
 #include "EnemyBullet.h"
+#include "EnemyBulletKinds.h"
 #include <vector>
 
-enum class BossAttackTypeT1
-{
-	Aim,      //狙撃弾
-	Spread,   //拡散弾
-	Rapid,    //連射弾
-	Tentacle, //触手
-	Flaem,    //炎
-	Meteorite //隕石
-};
 
-enum class BossAttackTypeT2
-{
-	Aim,      //狙撃弾
-	Spread,   //拡散弾
-	Rapid,    //連射弾
-	Flotsam,  //漂流物
-	Razer,    //レイザー
-};
 
 class Enemy
 {
@@ -100,6 +84,9 @@ private:
 
 	//敵弾管理
 	std::vector<EnemyBullet> enemyBullets;
+
+	// 弾の種類管理
+	EnemyBulletKinds bulletKinds;
 
 	//プレイヤーの位置
 	Vec2 playerPos;
