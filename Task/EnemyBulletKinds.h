@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include <Siv3D.hpp>
 
+
 enum class BossType
 {
 	BossT1,
@@ -43,14 +44,18 @@ public:
 		Razer
 	};
 
+    // ボスの種類を設定
+	void SetBossType(BossType type);
 	void SetType(BulletType type);
+
 	BulletType GetType() const;
 
-	// ボスの種類を設定
-	void SetBossType(BossType type);
+	double GetSpeed() const;
 
-
-	double GetSpeed() const;//性能,挙動
+	//攻撃性能
+	int GetBulletCount() const;
+	double GetSpreadAngle() const;
+	double GetFireInterval() const;
 
 private:
 
@@ -71,4 +76,6 @@ private:
 	static constexpr int RapidSpT2 = 700;
 	static constexpr int FlotsamSp = 600;
 	static constexpr int RazerSp = 1000;
+
+	static constexpr int BaseSpeed = 500;
 };

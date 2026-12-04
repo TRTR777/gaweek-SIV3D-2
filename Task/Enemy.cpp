@@ -4,7 +4,7 @@
 void Enemy::Update()
 {
 	UpdateAttack();
-	
+	UpdateBullets();
 }
 
 void Enemy::Draw()const
@@ -19,9 +19,7 @@ void Enemy::Draw()const
 		BossT2.scaled(sizeBoosT2).drawAt(bossPos);
 	}
 
-
-
-	
+	DrawBullets();
 }
 
 void Enemy::onDamage(int damage)
@@ -201,7 +199,7 @@ void Enemy::FireBullet(double speed)
 	Vec2 direction = (playerPos - bossPos).normalized();
 
 	//弾を生成してリストに追加
-	enemyBullets.emplace_back(bossPos, direction, speed);
+	enemyBullets.emplace_back(bossPos, direction,speed);
 }
 
 //弾の更新

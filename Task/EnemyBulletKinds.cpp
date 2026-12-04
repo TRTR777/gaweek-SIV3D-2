@@ -16,7 +16,7 @@ void EnemyBulletKinds::SetBossType(BossType type)
 	bossType = type;
 }
 
-// ボスごとの弾速
+//ボスごとの弾速
 double EnemyBulletKinds::GetSpeed() const
 {
 	if (bossType == BossType::BossT1)
@@ -42,7 +42,7 @@ double EnemyBulletKinds::GetSpeed() const
 			return MeteoriteSp;
 
 		default:
-			return 500;
+			return BaseSpeed;
 		}
 	}
 
@@ -66,9 +66,9 @@ double EnemyBulletKinds::GetSpeed() const
 			return RazerSp;
 
 		default:
-			return 500;
+			return BaseSpeed;
 		}
 	}
 
-	return 500;
+	return BaseSpeed;
 }

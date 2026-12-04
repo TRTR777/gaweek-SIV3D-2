@@ -8,6 +8,7 @@ public:
 
 	void Update();
 	void Draw()const;
+	void SetBulletImage(int imageID);
 	void SetDead()
 	{
 		onDead = true;
@@ -16,12 +17,14 @@ public:
 	Circle GetCollision() const;
 
     //弾発射受け取り
-	EnemyBullet(Vec2 launchPos, Vec2 direction, double speed = 500);
+	EnemyBullet(Vec2 launchPos, Vec2 direction, double speed,int imageID);
 
 	bool IsDead() const
 	{
 		return onDead;
 	}
+
+	
 
 private:
 
