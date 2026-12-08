@@ -4,7 +4,6 @@
 EnemyBullet::EnemyBullet(Vec2 launchPos,Vec2 direction,double speed,int imageID):
 bossBulletPos(launchPos),bossBulletDir(direction.normalized()),bossBulletSpeed(speed)
 {
-	SetBulletImage(imageID);
 }
 
 void EnemyBullet::Update()

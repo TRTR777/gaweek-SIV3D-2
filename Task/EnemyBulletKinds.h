@@ -1,38 +1,20 @@
 ﻿#pragma once
-#include <Siv3D.hpp>
+#include "stdafx.h"
 
-
-enum class BossType
-{
-	BossT1,
-	BossT2
-};
-
-enum class BossAttackTypeT1
-{
-	Aim,      //狙撃弾
-	Spread,   //拡散弾
-	Rapid,    //連射弾
-	Tentacle, //触手
-	Flaem,    //炎
-	Meteorite //隕石
-};
-
-enum class BossAttackTypeT2
-{
-	Aim,      //狙撃弾
-	Spread,   //拡散弾
-	Rapid,    //連射弾
-	Flotsam,  //漂流物
-	Razer,    //レイザー
-};
-
-//弾の種類を管理するクラス
 class EnemyBulletKinds
 {
+
 public:
 
-	enum class BulletType
+	//ボスの種類
+	enum class BossType
+	{
+		BossT1,
+		BossT2
+	};
+
+	//攻撃の種類
+	enum class AttackType
 	{
 		Aim,
 		Spread,
@@ -44,38 +26,65 @@ public:
 		Razer
 	};
 
-    // ボスの種類を設定
-	void SetBossType(BossType type);
-	void SetType(BulletType type);
+public:
 
-	BulletType GetType() const;
+	void Initialize(BossType boss);//初期設定
+	void SetAttackType(AttackType type);//攻撃種類の設定
+	void SetAttackData();//性能設定
 
-	double GetSpeed() const;
+	int GetBulletCount() const;//弾数取得
+	int GetDamage() const;//ダメージ取得
 
-	//攻撃性能
-	int GetBulletCount() const;
+	double GetBulletSpeed() const;
 	double GetSpreadAngle() const;
-	double GetFireInterval() const;
+	double GetRapidInterval() const;
+
+	//データ取得
+	BossType GetBossType() const;
+	AttackType GetAttackType() const;
 
 private:
 
-	BulletType bulletType = BulletType::Aim;
+	double rapidInterval = DefaultRapidInterval;//連射の発射間隔
+	double bulletSpeed = DefaultBulletSpeed;//弾の速さ
+	double spreadAngle = DefaultSpreadAngle;//拡散角度
+
+	int damage = DefaultDamage;//ダメージ
+	int bulletCount = DefaultBulletCount;//弾数
+
 	BossType bossType = BossType::BossT1;
+	AttackType attackType = AttackType::Aim;
 
-	//ボス1の弾スピード	
-	static constexpr int AimSpT1 = 600;
-	static constexpr int SpreadSpT1 = 500;
-	static constexpr int RapidSpT1 = 800;
-	static constexpr int TentacleSp = 1000;
-	static constexpr int FlaemSp = 300;
-	static constexpr int MeteoriteSp = 1100;
 
-	//ボス2の弾スピード	
-	static constexpr int AimSpT2 = 500;
-	static constexpr int SpreadSpT2 = 400;
-	static constexpr int RapidSpT2 = 700;
-	static constexpr int FlotsamSp = 600;
-	static constexpr int RazerSp = 1000;
+private:
 
-	static constexpr int BaseSpeed = 500;
+	//共通設定 
+	static constexpr double DefaultRapidInterval = 0.1;
+	static constexpr double DefaultBulletSpeed = 300.0;
+	static constexpr double DefaultSpreadAngle = 0.0;
+
+	static constexpr int DefaultDamage = 1;
+	static constexpr int DefaultBulletCount = 1;
+
+	//BossT1弾の性能設定
+	static constexpr int AimDamageT1 = 10;
+	static constexpr int SpreadDamageT1 = 8;
+	static constexpr int RapidDamageT1 = 5;
+
+	static constexpr int SpreadCountT1 = 5;
+	static constexpr int RapidCountT1 = 3;
+
+	static constexpr double SpreadAngleT1 = 45.0;
+	static constexpr double RapidIntervalT1 = 0.1;
+
+	//BossT2弾の性能設定
+	static constexpr int AimDamageT2 = 12;
+	static constexpr int SpreadDamageT2 = 8;
+	static constexpr int RapidDamageT2 = 5;
+
+	static constexpr int SpreadCountT2 = 5;
+	static constexpr int RapidCountT2 = 3;
+
+	static constexpr double SpreadAngleT2 = 60.0;
+	static constexpr double RapidIntervalT2 = 0.1;
 };

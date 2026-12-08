@@ -65,52 +65,52 @@ bool Enemy::onDead() const
 //ボスの攻撃//
 BossAttackTypeT1 Enemy::SelectAttackT1() const
 {
-	int random = Random(MinProbability,TotalProbabilityT1);
 
-	if (random <= AimT1)
-	{
+	int random = Random(MinProbability, TotalProbabilityT1);
+	int probability = AimT1;
+
+	if (random <= probability)
 		return BossAttackTypeT1::Aim;
-	}
-	else if (random <= AimT1 + SpreadT1)
-	{
+
+	probability += SpreadT1;
+	if (random <= probability)
 		return BossAttackTypeT1::Spread;
-	}
-	else if (random <= AimT1 + SpreadT1 + RapidT1)
-	{
+
+	probability += RapidT1;
+	if (random <= probability)
 		return BossAttackTypeT1::Rapid;
-	}
-	else if (random <= AimT1 + SpreadT1 + RapidT1 + Tentacle)
-	{
+
+	probability += Tentacle;
+	if (random <= probability)
 		return BossAttackTypeT1::Tentacle;
-	}
-	else if (random <= AimT1 + SpreadT1 + RapidT1 + Tentacle+ Flaem)
-	{
+
+	probability += Flaem;
+	if (random <= probability)
 		return BossAttackTypeT1::Flaem;
-	}
 
 	return BossAttackTypeT1::Meteorite;
 }
 
 BossAttackTypeT2 Enemy::SelectAttackT2() const
 {
-	int random = Random(MinProbability,TotalProbabilityT2);
 
-	if (random <= AimT2)
-	{
+	int random = Random(MinProbability, TotalProbabilityT2);
+	int probability = AimT2;
+
+	if (random <= probability)
 		return BossAttackTypeT2::Aim;
-	}
-	else if (random <= AimT2 + SpreadT2)
-	{
+
+	probability += SpreadT2;
+	if (random <= probability)
 		return BossAttackTypeT2::Spread;
-	}
-	else if (random <= AimT2 + SpreadT2 + RapidT2)
-	{
+
+	probability += RapidT2;
+	if (random <= probability)
 		return BossAttackTypeT2::Rapid;
-	}
-	else if (random <= AimT2 + SpreadT2 + RapidT2 + Flotsam)
-	{
+
+	probability += Flotsam;
+	if (random <= probability)
 		return BossAttackTypeT2::Flotsam;
-	}
 
 	return BossAttackTypeT2::Razer;
 }
@@ -194,12 +194,11 @@ void Enemy::ExecuteAttackT2()
 //弾の発射
 void Enemy::FireBullet(double speed)
 {
-
 	//プレイヤーの方向を計算
 	Vec2 direction = (playerPos - bossPos).normalized();
 
-	//弾を生成してリストに追加
-	enemyBullets.emplace_back(bossPos, direction,speed);
+	//弾を生成
+	enemyBullets.emplace_back(bossPos, direction, speed, 0);
 }
 
 //弾の更新

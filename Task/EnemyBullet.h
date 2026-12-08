@@ -8,7 +8,6 @@ public:
 
 	void Update();
 	void Draw()const;
-	void SetBulletImage(int imageID);
 	void SetDead()
 	{
 		onDead = true;

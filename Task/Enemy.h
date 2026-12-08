@@ -61,18 +61,18 @@ private:
 
 
 	//BossT1 攻撃確率
-	static constexpr int AimT1 = 45;
-	static constexpr int SpreadT1 = 35;
-	static constexpr int RapidT1 = 30;
-	static constexpr int Tentacle = 15;
-	static constexpr int Flaem = 20;
+	static constexpr int AimT1 = 30;
+	static constexpr int SpreadT1 = 20;
+	static constexpr int RapidT1 = 20;
+	static constexpr int Tentacle = 5;
+	static constexpr int Flaem = 15;
 	static constexpr int Meteorite = 10;
 
 	//BossT2 
-	static constexpr int AimT2 = 45;
-	static constexpr int SpreadT2 = 35;
-	static constexpr int RapidT2 = 30;
-	static constexpr int Flotsam = 5; 
+	static constexpr int AimT2 = 30;
+	static constexpr int SpreadT2 = 25;
+	static constexpr int RapidT2 = 20;
+	static constexpr int Flotsam = 10; 
 	static constexpr int Razer = 15;
 
 	//攻撃確率の基本設定
@@ -100,5 +100,6 @@ private:
 	void ExecuteAttackT1();//BossT1攻撃処理
 	void ExecuteAttackT2();//BossT1攻撃処理
 
+	
 };
 
