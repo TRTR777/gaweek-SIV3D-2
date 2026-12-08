@@ -1,32 +1,32 @@
 ﻿#pragma once
 #include <Siv3D.hpp>
-#include "EnemyBulletKinds.h"
 
 class EnemyBullet
 {
 public:
 
+	//弾の初期設定
+	EnemyBullet(Vec2 launchPos,Vec2 direction,double speed,int damage,int imageID);
+
 	void Update();
-	void Draw()const;
+	void Draw() const;
 	void SetDead()
 	{
 		onDead = true;
 	}
 
+	//情報取得
 	Circle GetCollision() const;
-
-    //弾発射受け取り
-	EnemyBullet(Vec2 launchPos, Vec2 direction, double speed,int imageID);
+	int GetDamage() const;
 
 	bool IsDead() const
 	{
 		return onDead;
 	}
 
-	
-
 private:
 
+	//Boss弾画像
 	Texture bossBulletT1{ U"Image/BossAttackT1.png" };
 	Texture bossBulletT2{ U"Image/BossAttackT2.png" };
 	Texture bossBulletT3{ U"Image/BossAttackT3.png" };
@@ -34,19 +34,29 @@ private:
 	Texture bossBulletT5{ U"Image/BossAttackT5.png" };
 	Texture bossBulletT6{ U"Image/BossAttackT6.png" };
 	Texture bossBulletT7{ U"Image/BossAttackT7.png" };
-	
 
-	Vec2 bossBulletPos;//弾の位置
-	Vec2 bossBulletDir;//弾の方向
+	//弾の情報
+	Vec2 bossBulletPos;
+	Vec2 bossBulletDir;
 
-	bool onDead = false;//弾削除フラグ
+	double bossBulletSpeed;
+	double bossBulletSize;
+	double bossBulletRadius;
 
-	double bossBulletSpeed = 500;//弾の速さ
-	double bossBulletSize = 0.1;//弾の描写サイズ
-	double bossBulletRadius = 10;//弾の当たり判定半径
+	int damage;
+	int imageID;
 
+	//削除フラグ
+	bool onDead = false;
 
-	
+	static constexpr double DefaultBulletSize = 0.1;
+	static constexpr double DefaultBulletRadius = 10.0;
 
+	static constexpr double ScreenWidth = 1280.0;
+	static constexpr double ScreenHeight = 720.0;
+	static constexpr double OutFrame = 100.0;
+
+	static constexpr int MinImageID = 1;
+	static constexpr int MaxImageID = 7;
 };
 

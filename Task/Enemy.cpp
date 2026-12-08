@@ -1,14 +1,21 @@
 ﻿#include "stdafx.h"
 #include "Enemy.h"
 
+
 void Enemy::Update()
 {
-	UpdateAttack();
-	UpdateBullets();
+
+	//ボスとプレイヤーの位置を攻撃管理側に渡す
+	bulletKinds.SetBossPos(bossPos);
+	bulletKinds.SetPlayerPos(playerPos);
+
+	UpdateAttack();//攻撃処理
+	bulletKinds.Update();//弾の更新
 }
 
 void Enemy::Draw()const
 {
+
 	if (BossType1)
 	{
 		BossT1.scaled(sizeBoosT1).drawAt(bossPos);
@@ -19,12 +26,28 @@ void Enemy::Draw()const
 		BossT2.scaled(sizeBoosT2).drawAt(bossPos);
 	}
 
-	DrawBullets();
+	bulletKinds.Draw();//弾の描写
 }
 
+//ボスの種類に応じて弾の種類を初期化
+void Enemy::Initialize()
+{
+
+	if (BossType1)
+	{
+		bulletKinds.Initialize(EnemyBulletKinds::BossType::BossT1);
+	}
+	else if (BossType2)
+	{
+		bulletKinds.Initialize(EnemyBulletKinds::BossType::BossT2);
+	}
+}
+
+//ダメージ処理
 void Enemy::onDamage(int damage)
 {
-	//HP最低を０に設定
+
+	//HP最低を0に設定
 	onHealth -= damage;
 
 	if (onHealth < minHealth)
@@ -33,8 +56,10 @@ void Enemy::onDamage(int damage)
 	}
 }
 
+//当たり判定
 RectF Enemy::GetCollision() const
 {
+
 	//画像に合わせた当たり判定
 	if (BossType1)
 	{
@@ -53,177 +78,104 @@ RectF Enemy::GetCollision() const
 	return RectF{ bossPos,Vec2{Reset,Reset} };
 }
 
-
+//死亡判定
 bool Enemy::onDead() const
 {
+
 	return (onHealth <= minHealth);
 }
 
-
-
-
-//ボスの攻撃//
-BossAttackTypeT1 Enemy::SelectAttackT1() const
-{
-
-	int random = Random(MinProbability, TotalProbabilityT1);
-	int probability = AimT1;
-
-	if (random <= probability)
-		return BossAttackTypeT1::Aim;
-
-	probability += SpreadT1;
-	if (random <= probability)
-		return BossAttackTypeT1::Spread;
-
-	probability += RapidT1;
-	if (random <= probability)
-		return BossAttackTypeT1::Rapid;
-
-	probability += Tentacle;
-	if (random <= probability)
-		return BossAttackTypeT1::Tentacle;
-
-	probability += Flaem;
-	if (random <= probability)
-		return BossAttackTypeT1::Flaem;
-
-	return BossAttackTypeT1::Meteorite;
-}
-
-BossAttackTypeT2 Enemy::SelectAttackT2() const
-{
-
-	int random = Random(MinProbability, TotalProbabilityT2);
-	int probability = AimT2;
-
-	if (random <= probability)
-		return BossAttackTypeT2::Aim;
-
-	probability += SpreadT2;
-	if (random <= probability)
-		return BossAttackTypeT2::Spread;
-
-	probability += RapidT2;
-	if (random <= probability)
-		return BossAttackTypeT2::Rapid;
-
-	probability += Flotsam;
-	if (random <= probability)
-		return BossAttackTypeT2::Flotsam;
-
-	return BossAttackTypeT2::Razer;
-}
-
-
-
+//攻撃処理
 void Enemy::UpdateAttack()
 {
+
 	attackTimer += Scene::DeltaTime();
 
 	//インターバル終了後攻撃再抽選
 	if (attackTimer>=attackInterval)
 	{
-		attackTimer=origin;
+		attackTimer = AttackTimerReset;
 
-		if (BossType1)
-		{
-			currentAttackT1 = SelectAttackT1();
-		}
-
-		else if (BossType2)
-		{
-			currentAttackT2 = SelectAttackT2();
-		}
 		ExecuteAttack();
 	}
 }
 
 void Enemy::ExecuteAttack()
 {
+
 	if (BossType1)
 	{
-		ExecuteAttackT1();
+		SelectBossAttackT1();
 	}
 	else if (BossType2)
 	{
-		ExecuteAttackT2();
+		SelectBossAttackT2();
 	}
+
+	bulletKinds.SetAttackType(selectedAttack);//攻撃種類を渡す
+	bulletKinds.ExecuteAttack();//攻撃実行
 }
 
-
-//ボスの攻撃分岐//
-void Enemy::ExecuteAttackT1()
+//BossT1の攻撃抽選
+void Enemy::SelectBossAttackT1()
 {
 
-	switch (currentAttackT1)
+	const int randomValue = Random(1, TotalProbabilityT1);
+
+	if (randomValue <= AimT1)
 	{
-	case BossAttackTypeT1::Aim:
-	    break;
-	case BossAttackTypeT1::Meteorite:
-		break;
-	case BossAttackTypeT1::Spread:
-		break;
-	case BossAttackTypeT1::Tentacle:
-		break;
-	case BossAttackTypeT1::Flaem:
-		break;
-	case BossAttackTypeT1::Rapid:
-		break;
+		selectedAttack = EnemyBulletKinds::AttackType::Aim;
 	}
-
-}
-void Enemy::ExecuteAttackT2()
-{
-
-	switch (currentAttackT2)
+	else if (randomValue <= AimT1 + SpreadT1)
 	{
-	case BossAttackTypeT2::Aim:
-		break;
-	case BossAttackTypeT2::Spread:
-		break;
-	case BossAttackTypeT2::Flotsam:
-		break;
-	case BossAttackTypeT2::Rapid:
-		break;
-	case BossAttackTypeT2::Razer:
-		break;
+		selectedAttack = EnemyBulletKinds::AttackType::Spread;
 	}
-}
-
-//弾の発射
-void Enemy::FireBullet(double speed)
-{
-	//プレイヤーの方向を計算
-	Vec2 direction = (playerPos - bossPos).normalized();
-
-	//弾を生成
-	enemyBullets.emplace_back(bossPos, direction, speed, 0);
-}
-
-//弾の更新
-void Enemy::UpdateBullets()
-{
-
-	for (auto& bullet : enemyBullets)
+	else if (randomValue <= AimT1 + SpreadT1 + RapidT1)
 	{
-		bullet.Update();
+		selectedAttack = EnemyBulletKinds::AttackType::Rapid;
 	}
-
-	//削除フラグが立っている弾を削除
-	enemyBullets.erase(std::remove_if(enemyBullets.begin(), enemyBullets.end(),[]
-	(const EnemyBullet& bullet) { return bullet.IsDead(); }), enemyBullets.end());
+	else if (randomValue <= AimT1 + SpreadT1 + RapidT1 + Tentacle)
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Tentacle;
+	}
+	else if (randomValue <= AimT1 + SpreadT1 + RapidT1 + Tentacle + Flaem)
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Flame;
+	}
+	else
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Meteorite;
+	}
 }
 
-//弾の描写
-void Enemy::DrawBullets() const
+//BossT2の攻撃抽選
+void Enemy::SelectBossAttackT2()
 {
 
-	for (const auto& bullet : enemyBullets)
+	const int randomValue = Random(1, TotalProbabilityT2);
+
+	if (randomValue <= AimT2)
 	{
-		bullet.Draw();
+		selectedAttack = EnemyBulletKinds::AttackType::Aim;
+	}
+	else if (randomValue <= AimT2 + SpreadT2)
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Spread;
+	}
+	else if (randomValue <= AimT2 + SpreadT2 + RapidT2)
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Rapid;
+	}
+	else if (randomValue <= AimT2 + SpreadT2 + RapidT2 + Flotsam)
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Flotsam;
+	}
+	else
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::Razer;
 	}
 }
+
 
 //プレイヤーの位置を受け取る
 void Enemy::SetPlayerPos(Vec2 pos)

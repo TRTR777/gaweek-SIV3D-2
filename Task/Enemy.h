@@ -1,66 +1,58 @@
 ﻿#pragma once
 #include <Siv3D.hpp>
-#include "EnemyBullet.h"
 #include "EnemyBulletKinds.h"
-#include <vector>
-
-
 
 class Enemy
 {
 public:
 
+
 	void Update();
-	void Draw()const;
-	void onDamage(int damage);
+	void Draw() const;
+	void Initialize();
+	void onDamage(int damage);//ダメージ処理
+	void SetPlayerPos(Vec2 pos);//プレイヤーの位置設定
+
+	void SelectBossAttackT1();
+	void SelectBossAttackT2();
+
+	RectF GetCollision() const;//当たり判定取得
+	bool onDead() const;
+
 	
-
-	RectF GetCollision() const;
-
-	bool onDead()const;
-
-	BossAttackTypeT1 SelectAttackT1() const;
-	BossAttackTypeT2 SelectAttackT2() const;
-
-	void SetPlayerPos(Vec2 pos);//プレイヤーの位置を受け取る
 
 private:
 
+
+	//ボス画像
 	Texture BossT1{ U"Image/BossT1.png" };
 	Texture BossT2{ U"Image/BossT2.png" };
 
-	Vec2 bossPos{ 1300,450};//Bossの位置
+	//ボスの位置
+	Vec2 bossPos{ 1300, 450 };
 
-	static constexpr double Division = 2.0;//当たり判定計算用
+	//ボスの種類
+	bool BossType1 = true;
+	bool BossType2 = false;
 
-	int maxHealth=100;
-	int onHealth=100;
+	//ボスのサイズ
+	double sizeBoosT1 = 0.4;
+	double sizeBoosT2 = 0.4;
 
-	static constexpr double minHealth = 0;
-	static constexpr double Reset = 0;
+	//ステータス
+	static constexpr double Division = 2.0;
+	static constexpr double minHealth = 0.0;
+	static constexpr double Reset = 0.0;
 
-	double bossDet = 100;
-	double sizeBoosT1 = 0.4;//ボスサイズ
-	double sizeBoosT2 = 0.4;//2体目のボスサイズ
+	int maxHealth = 100;
+	int onHealth = 100;
+	double bossDet = 100.0;
 
-	bool BossType1=true;
-	bool BossType2=false;
+	//攻撃管理
+	double attackTimer = 0.0;
+	double attackInterval = 1.5;
 
-
-	//攻撃用//
-
-	double attackTimer = 0.0;//攻撃経過時間
-	double attackInterval = 1.5;//攻撃間隔
-
-	static constexpr double origin = 0;
-
-	//攻撃の初期値
-	BossAttackTypeT1 currentAttackT1 = BossAttackTypeT1::Aim;
-	BossAttackTypeT2 currentAttackT2 = BossAttackTypeT2::Aim;
-
-
-
-	//BossT1 攻撃確率
+	//攻撃確率 T1
 	static constexpr int AimT1 = 30;
 	static constexpr int SpreadT1 = 20;
 	static constexpr int RapidT1 = 20;
@@ -68,38 +60,25 @@ private:
 	static constexpr int Flaem = 15;
 	static constexpr int Meteorite = 10;
 
-	//BossT2 
+	//攻撃確率 T2
 	static constexpr int AimT2 = 30;
 	static constexpr int SpreadT2 = 25;
 	static constexpr int RapidT2 = 20;
-	static constexpr int Flotsam = 10; 
+	static constexpr int Flotsam = 10;
 	static constexpr int Razer = 15;
 
-	//攻撃確率の基本設定
-	static constexpr int MinProbability = 1;
-	
 	//攻撃確率の合計
-	static constexpr int TotalProbabilityT1 =AimT1 + SpreadT1 + RapidT1 +Tentacle + Flaem+ Meteorite;
-	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 +Flotsam + Razer;
+	static constexpr int TotalProbabilityT1 =AimT1 + SpreadT1 + RapidT1 + Tentacle + Flaem + Meteorite;
+	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 + Flotsam + Razer;
 
-	//敵弾管理
-	std::vector<EnemyBullet> enemyBullets;
+	//攻撃タイマーリセット値
+	static constexpr double AttackTimerReset = 0.0;
 
-	// 弾の種類管理
-	EnemyBulletKinds bulletKinds;
+	Vec2 playerPos;	//プレイヤーの位置
+	EnemyBulletKinds bulletKinds;//弾・攻撃管理
+	EnemyBulletKinds::AttackType selectedAttack = EnemyBulletKinds::AttackType::Aim;//選択された攻撃種類
 
-	//プレイヤーの位置
-	Vec2 playerPos;
-
-	void FireBullet(double speed = 500);//弾発射
-	void UpdateBullets();//弾の更新
-	void DrawBullets() const;//弾の描写
-	
-	void UpdateAttack();//攻撃の更新
-	void ExecuteAttack();//実行
-	void ExecuteAttackT1();//BossT1攻撃処理
-	void ExecuteAttackT2();//BossT1攻撃処理
-
-	
+	//攻撃選択
+	void UpdateAttack();
+	void ExecuteAttack();
 };
-
