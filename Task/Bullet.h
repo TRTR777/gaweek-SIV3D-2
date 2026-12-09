@@ -5,6 +5,8 @@ class Bullet
 {
 public:
 
+	static void InitializeTextures();
+
 	void Update();
 	void Draw()const;
 
@@ -12,13 +14,13 @@ public:
 
 	Bullet(Vec2 launchPos,  bool charge=false);//弾発射受け取り
 	
-	// 弾を削除する
+	//弾を削除する
 	void SetDead()
 	{
 		onDead = true;
 	}
 
-	// 削除するか確認
+	//削除するか確認
 	bool IsDead() const
 	{
 		return onDead;
@@ -31,7 +33,7 @@ private:
 
 	Vec2 bulletPos;//弾の位置
 	
-	bool onChargeBullet = false;// チャージ弾かどうか
+	bool onChargeBullet = false;//チャージ弾かどうか
 
 	static constexpr double Division = 2.0;//当たり判定計算用
 	static constexpr double ReductionMag= 0.8;//縮小倍率
@@ -41,7 +43,7 @@ private:
 	double sizeB = 0.09;//弾の描写サイズ
 	double sizeBC = 0.2;//チャージ弾の描写サイズ
 
-	bool onDead = false;//
+	bool onDead = false;
 
 	
 };

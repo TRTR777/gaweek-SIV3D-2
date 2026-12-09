@@ -95,6 +95,7 @@ private:
 	static constexpr int DefaultBulletCount = 1;
 	static constexpr double DegreesToRadians = Math::Pi / 180.0;//角度をラジアンに変換するための定数
 	static constexpr double RapidIntervalDefault = 0.1;
+	static constexpr size_t MaxBulletCount = 500;//弾の最大数
 
 	//BossT1弾の性能設定
 	static constexpr int AimDamageT1 = 10;

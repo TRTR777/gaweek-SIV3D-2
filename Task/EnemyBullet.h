@@ -26,14 +26,6 @@ public:
 
 private:
 
-	//Boss弾画像
-	Texture bossBulletT1{ U"Image/BossAttackT1.png" };
-	Texture bossBulletT2{ U"Image/BossAttackT2.png" };
-	Texture bossBulletT3{ U"Image/BossAttackT3.png" };
-	Texture bossBulletT4{ U"Image/BossAttackT4.png" };
-	Texture bossBulletT5{ U"Image/BossAttackT5.png" };
-	Texture bossBulletT6{ U"Image/BossAttackT6.png" };
-	Texture bossBulletT7{ U"Image/BossAttackT7.png" };
 
 	//弾の情報
 	Vec2 bossBulletPos;

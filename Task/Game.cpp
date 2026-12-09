@@ -6,21 +6,23 @@ Game::Game()
 	enemies.emplace_back();
 }
 
-void Game::Update() 
+void Game::Update()
 {
-
 	//プレイヤー状態更新
 	player.Update();
 
 	//敵の状態更新
 	for (auto& enemy : enemies)
 	{
+		//プレイヤーの現在位置を渡す
+		enemy.SetPlayerPos(player.GetplayerPos());
+
 		enemy.Update();
 	}
 
 	CheckCollision();
 
-	// HPが0になった敵を削除
+	//HPが0になった敵を削除
 	enemies.remove_if([](const Enemy& enemy)
 	{
 		return enemy.onDead();

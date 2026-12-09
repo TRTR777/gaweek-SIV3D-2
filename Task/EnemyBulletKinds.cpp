@@ -51,6 +51,8 @@ void EnemyBulletKinds::Initialize(BossType boss)
 
 	bossType = boss;
 
+	enemyBullets.reserve(MaxBulletCount);//弾の保存領域を事前確保
+
 	SetAttackData();
 }
 

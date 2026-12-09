@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "EnemyBullet.h"
+#include "EnemyBulletTexture.h"
 
 
 EnemyBullet::EnemyBullet(Vec2 launchPos, Vec2 direction, double speed, int damage, int imageID):
@@ -34,36 +35,7 @@ void EnemyBullet::Draw() const
 		return;
 	}
 
-	switch (imageID)
-	{
-	case 1:
-		bossBulletT1.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-
-	case 2:
-		bossBulletT2.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-
-	case 3:
-		bossBulletT3.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-
-	case 4:
-		bossBulletT4.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-
-	case 5:
-		bossBulletT5.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-
-	case 6:
-		bossBulletT6.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-
-	case 7:
-		bossBulletT7.scaled(bossBulletSize).drawAt(bossBulletPos);
-		break;
-	}
+	EnemyBulletTexture::GetImage(imageID).scaled(bossBulletSize).drawAt(bossBulletPos);
 }
 
 //当たり判定

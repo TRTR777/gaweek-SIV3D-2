@@ -2,6 +2,27 @@
 #include "Bullet.h"
 
 
+//通常弾の画像
+static Texture& GetBulletT1()
+{
+	static Texture texture;
+	return texture;
+}
+
+//チャージ弾の画像
+static Texture& GetBulletT2()
+{
+	static Texture texture;
+	return texture;
+}
+
+//ゲーム開始時に一度だけ読み込む
+void Bullet::InitializeTextures()
+{
+	GetBulletT1() = Texture{ U"Image/BulletT1.png" };
+	GetBulletT2() = Texture{ U"Image/BulletT2.png" };
+}
+
 //弾の初期位置
 Bullet::Bullet(Vec2 launchPos, bool charge) :bulletPos(launchPos), onChargeBullet(charge)
 {
