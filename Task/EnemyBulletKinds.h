@@ -27,7 +27,8 @@ public:
 		Flame,
 		Meteorite,
 		Flotsam,
-		Razer
+		AimEX,
+		SpreadEX
 	};
 
 public:
@@ -38,6 +39,8 @@ public:
 	void Initialize(BossType boss);//初期設定
 	void SetAttackType(AttackType type);//攻撃種類の設定
 	void SetAttackData();//性能設定
+
+	
 
 	//攻撃処理
 	void ExecuteAttack();
@@ -56,6 +59,14 @@ public:
 	double GetSpreadAngle() const;
 	double GetRapidInterval() const;
 
+	//拡散弾の設定
+	void SetSpreadBullet();
+
+	//拡散タイミングの確認
+	bool IsSpreadReady() const
+	{
+		return onSpreadReady;
+	}
 	//データ取得
 	BossType GetBossType() const;
 	AttackType GetAttackType() const;
@@ -120,6 +131,16 @@ private:
 	//連射設定
 	static constexpr double RapidTimerReset = 0.0;
 	static constexpr int RapidCountReset = 0;
+
+	//拡散弾関係BossT1
+	bool onSpreadBullet = false;
+	bool onSpreadReady = false;
+
+	double spreadTimer = 0.0;
+	double spreadInterval = 0.0;
+
+	static constexpr double MinSpreadTime = 1.0;
+	static constexpr double MaxSpreadTime = 3.0;
 
 	//拡散設定
 	static constexpr double SpreadAngleDivision = 2.0;

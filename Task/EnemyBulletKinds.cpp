@@ -173,22 +173,21 @@ void EnemyBulletKinds::AimAttack()
 void EnemyBulletKinds::SpreadAttack()
 {
 
-	Vec2 baseDirection = (playerPos - bossPos).normalized();
+	//プレイヤーの方向を取得
+	Vec2 direction = (playerPos - bossPos).normalized();
 
-	double halfAngle = spreadAngle / SpreadAngleDivision;
+	//分裂する球体を1発生成
+	enemyBullets.emplace_back(bossPos,direction,bulletSpeed,damage,SpreadImageID);
+}
 
-	for (int i = 0; i < bulletCount; i++)
-	{
-		double angle = -halfAngle;
 
-		if (bulletCount > SpreadCountDivision)
-		{
-			angle += spreadAngle * i / (bulletCount - SpreadCountDivision);
-		}
+//拡散弾
+void EnemyBulletKinds::SetSpreadBullet()
+{
+	onSpreadBullet = true;
+	onSpreadReady = false;
 
-		Vec2 direction = baseDirection.rotated(angle * DegreesToRadians);
-		enemyBullets.emplace_back(bossPos,direction,bulletSpeed,damage,SpreadImageID);
-	}
+
 }
 
 //連射攻撃

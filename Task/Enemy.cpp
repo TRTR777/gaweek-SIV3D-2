@@ -170,9 +170,13 @@ void Enemy::SelectBossAttackT2()
 	{
 		selectedAttack = EnemyBulletKinds::AttackType::Flotsam;
 	}
-	else
+	else if (randomValue <= AimT2 + SpreadT2 + RapidT2 + Flotsam+AimEX)
 	{
-		selectedAttack = EnemyBulletKinds::AttackType::Razer;
+		selectedAttack = EnemyBulletKinds::AttackType::AimEX;
+	}
+	else if (randomValue <= AimT2 + SpreadT2 + RapidT2 + Flotsam + AimEX+SpreadEX)
+	{
+		selectedAttack = EnemyBulletKinds::AttackType::SpreadEX;
 	}
 }
 

@@ -53,23 +53,24 @@ private:
 	double attackInterval = 1.5;
 
 	//攻撃確率 T1
-	static constexpr int AimT1 = 30;
-	static constexpr int SpreadT1 = 20;
+	static constexpr int AimT1 = 35;
+	static constexpr int SpreadT1 = 15;
 	static constexpr int RapidT1 = 20;
 	static constexpr int Tentacle = 5;
 	static constexpr int Flaem = 15;
 	static constexpr int Meteorite = 10;
 
 	//攻撃確率 T2
-	static constexpr int AimT2 = 30;
-	static constexpr int SpreadT2 = 25;
+	static constexpr int AimT2 = 40;
+	static constexpr int SpreadT2 = 15;
 	static constexpr int RapidT2 = 20;
 	static constexpr int Flotsam = 10;
-	static constexpr int Razer = 15;
+	static constexpr int AimEX = 10;
+	static constexpr int SpreadEX = 5;
 
 	//攻撃確率の合計
 	static constexpr int TotalProbabilityT1 =AimT1 + SpreadT1 + RapidT1 + Tentacle + Flaem + Meteorite;
-	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 + Flotsam + Razer;
+	static constexpr int TotalProbabilityT2 =AimT2 + SpreadT2 + RapidT2 + Flotsam + AimEX;
 
 	//攻撃タイマーリセット値
 	static constexpr double AttackTimerReset = 0.0;

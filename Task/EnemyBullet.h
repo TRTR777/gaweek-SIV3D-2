@@ -24,6 +24,7 @@ public:
 		return onDead;
 	}
 
+
 private:
 
 
@@ -44,6 +45,7 @@ private:
 	static constexpr double DefaultBulletSize = 0.1;
 	static constexpr double DefaultBulletRadius = 10.0;
 
+	//画面外関係
 	static constexpr double ScreenWidth = 1280.0;
 	static constexpr double ScreenHeight = 720.0;
 	static constexpr double OutFrame = 100.0;

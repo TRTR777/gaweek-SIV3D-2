@@ -38,6 +38,7 @@ void EnemyBullet::Draw() const
 	EnemyBulletTexture::GetImage(imageID).scaled(bossBulletSize).drawAt(bossBulletPos);
 }
 
+
 //当たり判定
 Circle EnemyBullet::GetCollision() const
 {
